@@ -66,4 +66,4 @@ To add a shape: add a `SHAPES[]` entry with outline points, inner points, line p
 - `make test` runs `test/test_dice_core.c`, incl. `dice_remove_last` and rotation changing
   on roll.
 - The PC mock (`../devtools/mock_live.c`) emulates the device's thick lines and sends
-  circle events with `rwX,Y` / `rcX,Y` (one per direction).
+  circle events with `rwX,Y` (clockwise) / `rcX,Y` (counter-clockwise).

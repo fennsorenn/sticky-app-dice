@@ -26,5 +26,5 @@ Key decisions:
   that type, counter-clockwise removes the newest one (`dice_remove_last`).
 - The entry checks `api->size` up to `accel` and requires it.
 - PC mock (`../devtools/mock_live.c`, not a repo) has `random`/`set_motion`/`accel` stubs,
-  `x` = shake event, `rwX,Y` / `rcX,Y` circle events, emulation of the device's thick
+  `x` = shake event, `rwX,Y` (clockwise) / `rcX,Y` (counter-clockwise) circle events, emulation of the device's thick
   lines, and `MOCK_SEED`.
