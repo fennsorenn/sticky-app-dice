@@ -13,6 +13,8 @@ extern const uint8_t DICE_SIDES[DICE_TYPES]; /* 4, 6, 8, 10, 12, 20 */
 typedef struct {
   uint8_t sides;
   uint8_t value; /* 0 = not rolled yet */
+  uint8_t rot;   /* turn of the shape, 256 = full circle */
+  uint8_t pad;
   int16_t x, y;  /* centre on the board, screen coordinates */
 } die_t;
 
@@ -34,7 +36,9 @@ void dice_clear(dice_t* s);
  * else scatters all of them again smaller. 0 when full. */
 int dice_add(dice_t* s, uint8_t sides, const dice_board_t* b, dice_rng_t rng);
 void dice_remove(dice_t* s, int i);
-/* New values for all dice, scattered anew. */
+/* Removes the most recently added die with that many sides; 0 if there is none. */
+int dice_remove_last(dice_t* s, uint8_t sides);
+/* New values and turns for all dice, scattered anew. */
 void dice_roll(dice_t* s, const dice_board_t* b, dice_rng_t rng);
 /* Sum of the values; *complete = 0 while a die is not rolled yet. */
 int32_t dice_sum(const dice_t* s, int* complete);

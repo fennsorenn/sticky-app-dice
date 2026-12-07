@@ -73,6 +73,26 @@ int main(void) {
   dice_remove(&s, 0);
   CHECK(s.n == 2 && s.d[1].x == x2 && s.d[1].y == y2);
 
+  /* removing by type takes the newest die of that type */
+  dice_clear(&s);
+  dice_add(&s, 6, &b, rng);
+  dice_add(&s, 20, &b, rng);
+  dice_add(&s, 6, &b, rng);
+  const int16_t x0 = s.d[0].x;
+  CHECK(dice_remove_last(&s, 6));
+  CHECK(s.n == 2 && s.d[0].sides == 6 && s.d[0].x == x0 && s.d[1].sides == 20);
+  CHECK(!dice_remove_last(&s, 8));
+  CHECK(s.n == 2);
+
+  /* rolls turn the dice */
+  int turned = 0;
+  for (int r = 0; r < 20; r++) {
+    const uint8_t before = s.d[1].rot;
+    dice_roll(&s, &b, rng);
+    turned += s.d[1].rot != before;
+  }
+  CHECK(turned > 10);
+
   /* fills up to DICE_MAX, stays on the board, mostly without overlaps */
   dice_clear(&s);
   for (int i = 0; i < DICE_MAX; i++) CHECK(dice_add(&s, DICE_SIDES[i % DICE_TYPES], &b, rng));

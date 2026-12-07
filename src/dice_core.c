@@ -87,6 +87,7 @@ int dice_add(dice_t* s, uint8_t sides, const dice_board_t* b, dice_rng_t rng) {
   const int i = s->n++;
   s->d[i].sides = sides;
   s->d[i].value = 0;
+  s->d[i].rot = (uint8_t)rng();
   const int want = dice_size_for(s->n, b);
   if (i == 0 || want < s->size || !place(s, i, s->n, b, rng)) scatter(s, b, rng);
   return 1;
@@ -98,8 +99,20 @@ void dice_remove(dice_t* s, int i) {
   s->n--;
 }
 
+int dice_remove_last(dice_t* s, uint8_t sides) {
+  for (int i = s->n - 1; i >= 0; i--) {
+    if (s->d[i].sides != sides) continue;
+    dice_remove(s, i);
+    return 1;
+  }
+  return 0;
+}
+
 void dice_roll(dice_t* s, const dice_board_t* b, dice_rng_t rng) {
-  for (int i = 0; i < s->n; i++) s->d[i].value = (uint8_t)(1 + rng() % s->d[i].sides);
+  for (int i = 0; i < s->n; i++) {
+    s->d[i].value = (uint8_t)(1 + rng() % s->d[i].sides);
+    s->d[i].rot = (uint8_t)rng();
+  }
   scatter(s, b, rng);
 }
 
