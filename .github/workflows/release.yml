@@ -1,0 +1,17 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: fennsorenn/sticky-sdk/.github/workflows/app-release.yml@v1.0.0
+    with:
+      app: dice
+      name_de: Würfel
+      name_en: Dice
+      sdk_ref: v1.0.0
